@@ -2,7 +2,7 @@
 
 An MCP server that lets agent apps see the Dot desktop and use its
 pointer and keyboard, once the user allows it. It speaks MCP over stdio and
-drives dot-compositor's `dot_computer_control_v1` and
+drives orbital-compositor's `dot_computer_control_v1` and
 `ext_image_copy_capture`; the compositor asks the user for consent and can
 stop the agent at any time.
 
@@ -27,17 +27,17 @@ cargo build --release
 ## Install
 
 ```shell
-sudo install -m 755 target/release/dot-computer-use /usr/bin/
+sudo install -m 755 target/release/orbital-computer-use /usr/bin/
 ```
 
-The compositor only trusts the server at `/usr/bin/dot-computer-use`.
+The compositor only trusts the server at `/usr/bin/orbital-computer-use`.
 
 ## Use
 
 Add it to an agent app as a stdio MCP server, for example:
 
 ```shell
-claude mcp add dot -- /usr/bin/dot-computer-use
+claude mcp add dot -- /usr/bin/orbital-computer-use
 ```
 
 ## License

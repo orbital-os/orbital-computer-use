@@ -161,7 +161,7 @@ fn desktop_files(dir: &Path, prefix: &str, files: &mut Vec<(String, PathBuf)>) {
 fn entries() -> Vec<App> {
     let locales = locale_names();
     let desktops: Vec<String> = session::variable("XDG_CURRENT_DESKTOP")
-        .unwrap_or_else(|| "Dot".into())
+        .unwrap_or_else(|| "Orbital".into())
         .split(':')
         .filter(|d| !d.is_empty())
         .map(str::to_string)
@@ -206,7 +206,7 @@ fn starts_with_word(value: &str, prefix: &str) -> bool {
 }
 
 // The entry of a window's app_id, scored as the dock scores a Wayland window
-// (dot-framework `ApplicationRegistry::resolveWindow` with only the
+// (orbital-framework `ApplicationRegistry::resolveWindow` with only the
 // app_id, which stands in for the window class too).
 pub fn for_window<'a>(apps: &'a [App], app_id: &str) -> Option<&'a App> {
     let wanted = app_id.trim().to_lowercase();
@@ -282,7 +282,7 @@ mod tests {
     use super::*;
 
     fn desktops() -> Vec<String> {
-        vec!["Dot".to_string()]
+        vec!["Orbital".to_string()]
     }
 
     #[test]
@@ -320,12 +320,12 @@ mod tests {
         let apps = vec![
             app("org.gnome.gedit", "Text Editor", Some("Texteditor")),
             app("firefox-esr", "Firefox ESR", None),
-            app("dot-terminal", "Terminal", Some("Konsole")),
+            app("orbital-terminal", "Terminal", Some("Konsole")),
             app("xterm", "XTerm", None),
         ];
         assert_eq!(find(&apps, "org.gnome.gedit.desktop").unwrap().id, "org.gnome.gedit");
         assert_eq!(find(&apps, "text editor").unwrap().id, "org.gnome.gedit");
-        assert_eq!(find(&apps, "konsole").unwrap().id, "dot-terminal");
+        assert_eq!(find(&apps, "konsole").unwrap().id, "orbital-terminal");
         assert_eq!(find(&apps, "firefox").unwrap().id, "firefox-esr");
         assert_eq!(find(&apps, "xterm").unwrap().id, "xterm");
         assert!(find(&apps, "term").unwrap_err().contains("Several"));

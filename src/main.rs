@@ -429,7 +429,7 @@ fn segments(text: &str) -> Vec<&str> {
 fn memory_file(bytes: &[u8]) -> Result<File, String> {
     let failed = |_| "Could not hold the text.".to_string();
     // SAFETY: the name is a NUL-terminated literal.
-    let fd = unsafe { libc::memfd_create(c"dot-clipboard".as_ptr(), libc::MFD_CLOEXEC) };
+    let fd = unsafe { libc::memfd_create(c"orbital-clipboard".as_ptr(), libc::MFD_CLOEXEC) };
     if fd < 0 {
         return Err("Could not hold the text.".into());
     }
@@ -954,7 +954,7 @@ impl Server {
                 json!({
                     "protocolVersion": version,
                     "capabilities": { "tools": {} },
-                    "serverInfo": { "name": "dot-computer-use", "version": env!("CARGO_PKG_VERSION") },
+                    "serverInfo": { "name": "orbital-computer-use", "version": env!("CARGO_PKG_VERSION") },
                     "instructions": INSTRUCTIONS
                 })
             }
@@ -987,7 +987,7 @@ fn main() {
         libc::prctl(libc::PR_SET_DUMPABLE, 0, 0, 0, 0);
     }
     if let Err(error) = &desktop {
-        eprintln!("dot-computer-use: {error}");
+        eprintln!("orbital-computer-use: {error}");
     }
     let mut server = Server { desktop };
 
