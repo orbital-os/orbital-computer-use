@@ -2,7 +2,7 @@
 
 An MCP server that lets agent apps see the Dot desktop and use its
 pointer and keyboard, once the user allows it. It speaks MCP over stdio and
-drives orbital-compositor's `dot_computer_control_v1` and
+drives orbital-compositor's `orbital_computer_control_v1` and
 `ext_image_copy_capture`; the compositor asks the user for consent and can
 stop the agent at any time.
 

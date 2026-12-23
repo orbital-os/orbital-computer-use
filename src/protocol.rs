@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
-// The compositor's dot_computer_control_v1, kept in sync with
+// The compositor's orbital_computer_control_v1, kept in sync with
 // orbital-compositor/protocols by copy.
 
 #![allow(dead_code, non_camel_case_types, unused_unsafe, unused_variables)]

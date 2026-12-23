@@ -31,9 +31,9 @@ use wayland_protocols::xdg::xdg_output::zv1::client::{
 use crate::image::{self, Frame, Layout, Rect};
 use crate::keys::Key;
 use crate::session;
-use crate::protocol::dot_computer_control_manager_v1::DotComputerControlManagerV1 as ControlManager;
-use crate::protocol::dot_computer_control_v1::{
-    self as control_v1, DotComputerControlV1 as Control, Rejection, RevokeReason,
+use crate::protocol::orbital_computer_control_manager_v1::OrbitalComputerControlManagerV1 as ControlManager;
+use crate::protocol::orbital_computer_control_v1::{
+    self as control_v1, OrbitalComputerControlV1 as Control, Rejection, RevokeReason,
     State as KeyState, WindowState,
 };
 
